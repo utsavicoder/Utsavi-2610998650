@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Effects & Animations</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* GENERAL STYLING */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            background: #F4F8F3;
+            color: #344B45;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 18px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 15px rgba(48, 85, 68, 0.07);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: bold;
+            color: #397B69;
+        }
+
+        .logo span {
+            color: #D18C72;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #52665E;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #D18C72;
+            transform: translateY(-3px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 440px;
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 35px;
+            background: linear-gradient(120deg, #E0F0E7, #EDF5EE, #F9EDE5);
+        }
+
+        .hero-content {
+            max-width: 570px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            background: white;
+            color: #47816F;
+            padding: 7px 17px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 55px);
+            line-height: 1.2;
+            color: #315D50;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #D18C72;
+        }
+
+        .hero p {
+            color: #65796F;
+            font-size: 16px;
+            max-width: 480px;
+        }
+
+        .hero-image {
+            width: 340px;
+            max-width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 45% 45% 18px 18px;
+            box-shadow: 15px 15px 0 #C6DFD0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background: #47816F;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 27px;
+            margin-top: 25px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.35s ease;
+        }
+
+        .btn:hover {
+            background: #D18C72;
+            transform: translateY(-5px) scale(1.04);
+            box-shadow: 0 8px 18px rgba(67, 117, 96, 0.2);
+        }
+
+        .btn:active {
+            transform: scale(0.94);
+            background: #315D50;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: 60px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-heading .small-title {
+            color: #D18C72;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 35px;
+            color: #315D50;
+            margin: 8px 0;
+        }
+
+        .section-heading p {
+            color: #77877F;
+        }
+
+        /* INTERACTIVE CARDS */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .card {
+            flex: 1 1 250px;
+            max-width: 350px;
+            background: white;
+            padding: 30px 25px;
+            border-radius: 18px;
+            border: 1px solid #E1EBE3;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #83B9A1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.4s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(58, 103, 82, 0.12);
+            border-color: #B9D7C6;
+        }
+
+        .card-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            background: #E8F3EB;
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            transition: 0.4s;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(-8deg) scale(1.12);
+            background: #F9E8DD;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #397B69;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #77877F;
+        }
+
+        /* HOVER EFFECT BUTTON SHOWCASE */
+        .showcase {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 22px;
+            border: 1px solid #E1EBE3;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .effect-btn {
+            background: #E5F1E9;
+            color: #397B69;
+            border: 2px solid #B9D7C6;
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .effect-btn:hover {
+            background: #47816F;
+            color: white;
+            border-color: #47816F;
+            transform: translateY(-5px);
+            box-shadow: 0 7px 15px rgba(71, 129, 111, 0.2);
+        }
+
+        .effect-btn:active {
+            transform: scale(0.92);
+        }
+
+        .effect-btn.second:hover {
+            background: #D18C72;
+            border-color: #D18C72;
+        }
+
+        .effect-btn.third:hover {
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* PSEUDO ELEMENTS SECTION */
+        .pseudo-section {
+            background: #E8F3EB;
+            padding: 45px 30px;
+            border-radius: 22px;
+            margin-bottom: 60px;
+        }
+
+        .pseudo-card {
+            background: white;
+            max-width: 720px;
+            margin: 20px auto;
+            padding: 28px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .pseudo-card h3 {
+            color: #397B69;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* BEFORE PSEUDO ELEMENT */
+        .before-card::before {
+            content: "✦";
+            display: block;
+            color: #D18C72;
+            font-size: 35px;
+            margin-bottom: 5px;
+        }
+
+        /* AFTER PSEUDO ELEMENT */
+        .after-card::after {
+            content: "Made with creativity";
+            display: block;
+            color: #D18C72;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* DECORATIVE HEADING */
+        .decorative-heading {
+            display: table;
+            margin: 20px auto 30px;
+            position: relative;
+            color: #397B69;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .decorative-heading::before,
+        .decorative-heading::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 35px;
+            height: 2px;
+            background: #D18C72;
+        }
+
+        .decorative-heading::before {
+            right: calc(100% + 12px);
+        }
+
+        .decorative-heading::after {
+            left: calc(100% + 12px);
+        }
+
+        /* ANIMATION SECTION */
+        .animation-section {
+            background: white;
+            border-radius: 22px;
+            padding: 40px 25px;
+            border: 1px solid #E1EBE3;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .animation-box {
+            background: #E8F3EB;
+            border-radius: 18px;
+            padding: 35px 20px;
+            margin: 25px auto;
+            max-width: 650px;
+        }
+
+        .animated-circle {
+            height: 85px;
+            width: 85px;
+            background: #83B9A1;
+            border: 6px solid #C5DFCF;
+            border-radius: 50%;
+            margin: 15px auto 25px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        /* FADE IN ANIMATION */
+        .fade-card {
+            background: #F9EDE5;
+            padding: 25px;
+            max-width: 650px;
+            margin: 25px auto;
+            border-radius: 15px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* IMAGE ZOOM ANIMATION */
+        .image-wrapper {
+            max-width: 650px;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 25px auto;
+            border: 6px solid #E8F3EB;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.13);
+        }
+
+        /* INFORMATION BOX */
+        .info-box {
+            max-width: 850px;
+            background: #F9EDE5;
+            border-left: 5px solid #D18C72;
+            padding: 22px;
+            border-radius: 10px;
+            margin: 25px auto 0;
+            text-align: left;
+            color: #586A60;
+        }
+
+        .info-box strong {
+            color: #397B69;
+        }
+
+        /* CONCLUSION */
+        .conclusion {
+            background: linear-gradient(120deg, #E0F0E7, #F9EDE5);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .conclusion h2 {
+            color: #315D50;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .conclusion p {
+            max-width: 700px;
+            margin: auto;
+            color: #65796F;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #315D50;
+            color: #E9F3EC;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #C8DED0;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 750px) {
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                text-align: center;
+                justify-content: center;
+                padding: 55px 6%;
+            }
+
+            .hero-content {
+                margin: auto;
+            }
+
+            .hero-image {
+                width: 290px;
+                height: 230px;
+            }
+
+            .container {
+                width: 92%;
+                margin: 40px auto;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            header {
+                padding: 15px;
+            }
+
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 10px 18px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .card {
+                max-width: 100%;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            .effect-btn {
+                width: 100%;
+            }
+
+            .pseudo-section,
+            .animation-section {
+                padding: 28px 17px;
+            }
+
+            .image-wrapper {
+                height: 220px;
+            }
+
+            .conclusion {
+                padding: 25px 18px;
+            }
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Creative<span>CSS.</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#hover">Hover Effects</a>
+                <a href="#pseudo">Pseudo Elements</a>
+                <a href="#animation">Animations</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">EXPLORE THE WORLD OF CSS</span>
+
+            <h1>
+                Bring Your Website
+                <span>To Life.</span>
+            </h1>
+
+            <p>
+                Discover the beauty of interactive web design
+                through creative hover effects, pseudo-elements
+                and smooth CSS animations.
+            </p>
+
+            <a href="#hover" class="btn">
+                Explore Effects →
+            </a>
+
+        </div>
+
+        <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
+            alt="Beautiful creative workspace"
+        >
+
+    </section>
+
+
+    <main class="container">
+
+        <!-- HOVER EFFECTS -->
+        <section id="hover">
+
+            <div class="section-heading">
+
+                <span class="small-title">Interactive Design</span>
+
+                <h2>Hover & Discover</h2>
+
+                <p>
+                    Move your cursor over the cards and buttons
+                    to experience interactive CSS effects.
+                </p>
+
+            </div>
+
+
+            <div class="card-container">
+
+                <div class="card">
+
+                    <div class="card-icon">🎨</div>
+
+                    <h3>Creative Design</h3>
+
+                    <p>
+                        Explore beautiful designs and
+                        express creativity through colours,
+                        shapes and visual elements.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">💻</div>
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        Build attractive websites using
+                        HTML and CSS with modern design
+                        techniques.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-icon">✨</div>
+
+                    <h3>Innovation</h3>
+
+                    <p>
+                        Transform simple webpage elements
+                        into engaging and interactive
+                        experiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUTTON HOVER DEMONSTRATION -->
+        <section class="showcase">
+
+            <div class="section-heading">
+
+                <span class="small-title">Try It Yourself</span>
+
+                <h2>Interactive Button Effects</h2>
+
+                <p>
+                    Hover over the buttons and click them
+                    to see different CSS effects.
+                </p>
+
+            </div>
+
+            <div class="button-row">
+
+                <button class="effect-btn">
+                    Colour Change
+                </button>
+
+                <button class="effect-btn second">
+                    Lift Effect
+                </button>
+
+                <button class="effect-btn third">
+                    Rounded Effect
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PSEUDO ELEMENTS -->
+        <section class="pseudo-section" id="pseudo">
+
+            <div class="section-heading">
+
+                <span class="small-title">Creative Styling</span>
+
+                <h2>Pseudo-Elements in CSS</h2>
+
+                <p>
+                    Add decorative elements without
+                    writing additional HTML content.
+                </p>
+
+            </div>
+
+
+            <h3 class="decorative-heading">
+                Small Details, Big Difference
+            </h3>
+
+
+            <div class="pseudo-card before-card">
+
+                <h3>Using ::before</h3>
+
+                <p>
+                    A decorative star is inserted automatically
+                    before the content using CSS.
+                </p>
+
+            </div>
+
+
+            <div class="pseudo-card after-card">
+
+                <h3>Using ::after</h3>
+
+                <p>
+                    A decorative message appears automatically
+                    after the content using CSS.
+                </p>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <p>
+                    <strong>::before</strong> – Inserts content
+                    before an element's actual content.
+                </p>
+
+                <p>
+                    <strong>::after</strong> – Inserts content
+                    after an element's actual content.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANIMATIONS -->
+        <section class="animation-section" id="animation">
+
+            <div class="section-heading">
+
+                <span class="small-title">Motion & Creativity</span>
+
+                <h2>CSS Animation Studio</h2>
+
+                <p>
+                    Experience how CSS animations make
+                    webpage elements move and transform.
+                </p>
+
+            </div>
+
+
+            <!-- BOUNCING ANIMATION -->
+            <div class="animation-box">
+
+                <h3>Bouncing Animation</h3>
+
+                <div class="animated-circle"></div>
+
+                <p>
+                    This circle moves up and down continuously
+                    using @keyframes.
+                </p>
+
+            </div>
+
+
+            <!-- FADE IN ANIMATION -->
+            <div class="fade-card">
+
+                <h3>Fade-In Effect</h3>
+
+                <p>
+                    This box gradually appears when the
+                    webpage loads using opacity and transform.
+                </p>
+
+            </div>
+
+
+            <!-- IMAGE ZOOM EFFECT -->
+            <h3 class="decorative-heading">
+                Image Zoom Effect
+            </h3>
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1000"
+                    alt="Beautiful green nature landscape"
+                >
+
+            </div>
+
+            <p>
+                Hover over the image to see the smooth zoom
+                animation.
+            </p>
+
+        </section>
+
+
+        <!-- CONCLUSION -->
+        <section class="conclusion">
+
+            <h2>Creativity Meets Technology</h2>
+
+            <p>
+                CSS makes websites more attractive and engaging.
+                Pseudo-classes create interactive effects,
+                pseudo-elements add decorative content, and
+                animations bring webpage elements to life.
+            </p>
+
+            <a href="#home" class="btn">
+                Back to Top ↑
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>CreativeCSS.</h3>
+
+        <p>Hover Effects | Pseudo-Elements | CSS Animations</p>
+
+        <p>Designed with HTML and CSS</p>
+
+    </footer>
+
+</body>
+</html>

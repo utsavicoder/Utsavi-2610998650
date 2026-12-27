@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Discover beautiful lifestyle products, accessories and stationery. Contact The Bloom Boutique for enquiries and support.">
+    <meta name="keywords" content="online boutique, lifestyle products, stationery, accessories, contact">
+    <meta name="author" content="The Bloom Boutique">
+    <meta name="robots" content="index, follow">
+
+    <title>The Bloom Boutique | Shop Beautiful Things</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #fffaf7;
+            color: #62534f;
+            line-height: 1.7;
+        }
+
+        :root {
+            --pink: #e8b8b5;
+            --dark-pink: #bd8585;
+            --cream: #fffaf7;
+            --brown: #75534f;
+            --sage: #e8eee5;
+            --lavender: #f0ebf5;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #f8e5e3, #fff0e8, #eeedf4);
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        header .small-text {
+            color: #a77c78;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            font-size: 55px;
+            margin: 12px 0;
+        }
+
+        header p {
+            color: #947673;
+            font-size: 17px;
+        }
+
+        .header-button {
+            display: inline-block;
+            margin-top: 25px;
+            background-color: var(--dark-pink);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .header-button:hover {
+            background-color: var(--brown);
+            transform: translateY(-3px);
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 17px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(100, 70, 60, 0.08);
+        }
+
+        nav a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--brown);
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 12px;
+            padding: 7px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #f8e6e3;
+            color: #a76f6d;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content .tag {
+            color: #b17e7b;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            color: var(--brown);
+            line-height: 1.3;
+            margin: 15px 0;
+        }
+
+        .hero-content p {
+            color: #85746f;
+            margin-bottom: 20px;
+        }
+
+        .hero-image {
+            flex: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 12px 12px 0 #f1dfdc;
+        }
+
+        /* COMMON SECTIONS */
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 65px;
+            scroll-margin-top: 85px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading .subtitle {
+            color: #b17e7b;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--brown);
+            margin: 8px 0;
+        }
+
+        .section-heading p {
+            color: #927f79;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            background-color: var(--sage);
+            border-radius: 25px;
+            padding: 45px 35px;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 780px;
+            margin: auto;
+        }
+
+        /* PRODUCT CARDS */
+
+        .product-cards {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .product-card {
+            flex: 1;
+            min-width: 230px;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(100, 70, 60, 0.09);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(100, 70, 60, 0.14);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-info h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            font-size: 21px;
+        }
+
+        .card-info p {
+            color: #8c7c75;
+            font-size: 14px;
+        }
+
+        .card-info .card-price {
+            color: #a36d6a;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 17px;
+        }
+
+        /* PRODUCT TABLE */
+
+        .table-section {
+            background-color: var(--lavender);
+            padding: 40px 25px;
+            border-radius: 25px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            border: 1px solid #e8d9e8;
+            border-spacing: 4px;
+            border-collapse: separate;
+            text-align: center;
+            min-width: 650px;
+        }
+
+        th {
+            background-color: #e9ddeb;
+            color: #755c77;
+            padding: 16px 12px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        td {
+            background-color: #fdfaff;
+            padding: 13px;
+            border: 1px solid #f0e8f0;
+            font-size: 14px;
+        }
+
+        td img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+        }
+
+        tr:hover td {
+            background-color: #f7eff8;
+        }
+
+        .price {
+            color: #a16f81;
+            font-weight: bold;
+        }
+
+        .stock {
+            color: #658767;
+            font-weight: bold;
+        }
+
+        .out-stock {
+            color: #bd7777;
+            font-weight: bold;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-section {
+            background: linear-gradient(135deg, #f9eae7, #f4edf5);
+            padding: 45px 25px;
+            border-radius: 25px;
+        }
+
+        .contact-form {
+            max-width: 750px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(100, 70, 60, 0.08);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .form-group label,
+        .form-label {
+            display: block;
+            color: var(--brown);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #ead8d5;
+            background-color: #fffaf8;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #62534f;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #c58f91;
+            box-shadow: 0 0 0 3px #f8e9e9;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* RADIO AND CHECKBOX */
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            color: #74645e;
+            cursor: pointer;
+        }
+
+        .options input {
+            width: auto;
+            accent-color: #bd8585;
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-button {
+            display: block;
+            margin: 10px auto 0;
+            background-color: #bd8585;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #75534f;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #75534f;
+            color: #fff4f0;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 13px;
+            margin: 5px;
+        }
+
+        footer a {
+            color: #f6d5d0;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 750px) {
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h2 {
+                font-size: 34px;
+            }
+
+            .hero-image img {
+                height: 280px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .contact-form {
+                padding: 22px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            nav a {
+                margin: 4px;
+                padding: 6px 9px;
+                font-size: 12px;
+            }
+
+            header {
+                padding: 45px 15px;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            .about,
+            .table-section,
+            .contact-section {
+                padding: 25px 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header id="home">
+
+        <p class="small-text">A LITTLE SOMETHING SPECIAL</p>
+
+        <h1>The Bloom Boutique ♡</h1>
+
+        <p>Beautiful Things. Thoughtful Choices. Happy Moments.</p>
+
+        <a href="#products" class="header-button">
+            Explore Collection →
+        </a>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About Us</a>
+
+        <a href="#collection">Collection</a>
+
+        <a href="#products">Products</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <p class="tag">WELCOME TO OUR LITTLE WORLD ✿</p>
+
+            <h2>Find Your Own Kind of Beautiful.</h2>
+
+            <p>
+                Discover a thoughtfully selected collection of
+                beautiful products that add a little extra joy
+                to your everyday life. From lovely accessories
+                to everyday essentials, there is something
+                special waiting for you.
+            </p>
+
+            <a href="#collection" class="header-button">
+                Discover More →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=1200"
+                 alt="Beautiful flowers and aesthetic lifestyle arrangement">
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about" class="about">
+
+            <div class="section-heading">
+
+                <p class="subtitle">OUR LITTLE STORY</p>
+
+                <h2>More Than Just a Store</h2>
+
+            </div>
+
+            <p>
+                Welcome to The Bloom Boutique! We believe that
+                the little things in life make the biggest
+                difference. Our collection brings together
+                style, comfort and creativity. We want every
+                visit to feel special and every product to
+                bring a smile to your face.
+            </p>
+
+        </section>
+
+
+        <!-- COLLECTION CARDS -->
+
+        <section id="collection">
+
+            <div class="section-heading">
+
+                <p class="subtitle">MADE FOR YOUR HAPPINESS</p>
+
+                <h2>Explore Our Collection</h2>
+
+                <p>Find something lovely for yourself or someone special.</p>
+
+            </div>
+
+
+            <div class="product-cards">
+
+                <div class="product-card">
+
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800"
+                         alt="Beautiful stationery notebook">
+
+                    <div class="card-info">
+
+                        <h3>Pretty Stationery</h3>
+
+                        <p>Make every note a little more special.</p>
+
+                        <p class="card-price">Starting at ₹199</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-card">
+
+                    <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800"
+                         alt="Elegant handbag">
+
+                    <div class="card-info">
+
+                        <h3>Elegant Accessories</h3>
+
+                        <p>Add a beautiful touch to your style.</p>
+
+                        <p class="card-price">Starting at ₹499</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="product-card">
+
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800"
+                         alt="Coffee cup on a table">
+
+                    <div class="card-info">
+
+                        <h3>Home Essentials</h3>
+
+                        <p>Bring warmth and beauty to your space.</p>
+
+                        <p class="card-price">Starting at ₹299</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT TABLE -->
+
+        <section id="products" class="table-section">
+
+            <div class="section-heading">
+
+                <p class="subtitle">A LITTLE SHOPPING TIME</p>
+
+                <h2>Our Product Catalogue</h2>
+
+                <p>Take a look at our latest collection and prices.</p>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>Product Name</th>
+
+                        <th>Category</th>
+
+                        <th>Price</th>
+
+                        <th>Availability</th>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=200"
+                                 alt="Notebook">
+                        </td>
+
+                        <td>Classic Notebook</td>
+
+                        <td>Stationery</td>
+
+                        <td class="price">₹199</td>
+
+                        <td class="stock">In Stock</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=200"
+                                 alt="Handbag">
+                        </td>
+
+                        <td>Elegant Handbag</td>
+
+                        <td>Accessories</td>
+
+                        <td class="price">₹799</td>
+
+                        <td class="stock">In Stock</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200"
+                                 alt="Coffee mug">
+                        </td>
+
+                        <td>Classic Coffee Mug</td>
+
+                        <td>Home Decor</td>
+
+                        <td class="price">₹299</td>
+
+                        <td class="stock">In Stock</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200"
+                                 alt="Headphones">
+                        </td>
+
+                        <td>Wireless Headphones</td>
+
+                        <td>Electronics</td>
+
+                        <td class="price">₹999</td>
+
+                        <td class="out-stock">Out of Stock</td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT FORM -->
+
+        <section id="contact" class="contact-section">
+
+            <div class="section-heading">
+
+                <p class="subtitle">WE WOULD LOVE TO HEAR FROM YOU</p>
+
+                <h2>Let's Connect! ♡</h2>
+
+                <p>Have a question or suggestion? Send us a message.</p>
+
+            </div>
+
+
+            <form class="contact-form" action="#" method="post">
+
+                <!-- NAME AND EMAIL -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">Your Full Name *</label>
+
+                        <input type="text"
+                               id="name"
+                               name="name"
+                               placeholder="Enter your name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address *</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number">
+
+                </div>
+
+
+                <!-- RADIO BUTTONS -->
+
+                <div class="form-group">
+
+                    <span class="form-label">Gender</span>
+
+                    <div class="options">
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="male">
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="gender"
+                                   value="other">
+                            Other
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DROPDOWN -->
+
+                <div class="form-group">
+
+                    <label for="query">What Can We Help You With?</label>
+
+                    <select id="query" name="query" required>
+
+                        <option value="">Select your query</option>
+
+                        <option value="product">Product Information</option>
+
+                        <option value="order">Order Enquiry</option>
+
+                        <option value="payment">Payment Issues</option>
+
+                        <option value="feedback">Suggestions & Feedback</option>
+
+                        <option value="other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CHECKBOXES -->
+
+                <div class="form-group">
+
+                    <span class="form-label">Your Interests</span>
+
+                    <div class="options">
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="stationery">
+                            Stationery
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="accessories">
+                            Accessories
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="home">
+                            Home Decor
+                        </label>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="interest"
+                                   value="electronics">
+                            Electronics
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div class="form-group">
+
+                    <label for="message">Your Message *</label>
+
+                    <textarea id="message"
+                              name="message"
+                              placeholder="Write something for us..."
+                              required></textarea>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit" class="submit-button">
+                    Send Message ♡
+                </button>
+
+            </form>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>The Bloom Boutique ♡</h3>
+
+        <p>Beautiful Things. Thoughtful Choices. Happy Moments.</p>
+
+        <p>
+            <a href="#home">Home</a> |
+            <a href="#products">Products</a> |
+            <a href="#contact">Contact</a>
+        </p>
+
+        <p>© 2026 The Bloom Boutique. All Rights Reserved.</p>
+
+    </footer>
+
+
+</body>
+
+</html>
+

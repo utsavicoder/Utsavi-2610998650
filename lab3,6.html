@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Little Journal | Lifestyle & Travel Blog</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #fffaf6;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(120deg, #f8e6dc, #fcefe8, #e8eee2);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 52px;
+            color: #765448;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #876e62;
+            font-size: 17px;
+            margin-top: 10px;
+        }
+
+        .tagline {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 22px;
+            background-color: #ffffffa8;
+            color: #8c6655;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background-color: white;
+            padding: 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 3px 12px #eadfd5;
+        }
+
+        nav a {
+            color: #765448;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #cf927b;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            color: #765448;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .hero-text p {
+            margin-bottom: 20px;
+        }
+
+        .hero img {
+            width: 50%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 10px 10px 0 #f1dfd3;
+        }
+
+        /* BUTTONS */
+
+        .button {
+            display: inline-block;
+            background-color: #bd8975;
+            color: white;
+            text-decoration: none;
+            padding: 11px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background-color: #966a58;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            color: #765448;
+            font-size: 34px;
+        }
+
+        .section-heading p {
+            color: #9a8175;
+            margin-top: 5px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            background-color: #f3eee6;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .about p {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        /* IMAGE CARDS */
+
+        .cards {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #eadfd5;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            color: #896454;
+            font-family: Georgia, serif;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        /* LIST SECTION */
+
+        .list-section {
+            background-color: #f6e9e2;
+            padding: 35px;
+            border-radius: 20px;
+        }
+
+        .list-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .list-box {
+            flex: 1;
+            min-width: 230px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .list-box h3 {
+            color: #936b59;
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            padding: 5px 0;
+        }
+
+        /* TRAVEL SECTION */
+
+        .travel {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background-color: #eaf0e5;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .travel img {
+            width: 45%;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .travel h2 {
+            font-family: Georgia, serif;
+            color: #61745b;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        /* LINKS */
+
+        a {
+            color: #a76e57;
+        }
+
+        .travel a {
+            color: #61745b;
+            font-weight: bold;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact {
+            text-align: center;
+            background-color: #f5e6df;
+            padding: 45px 20px;
+            border-radius: 20px;
+        }
+
+        .contact h2 {
+            font-family: Georgia, serif;
+            color: #765448;
+            font-size: 32px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #765b50;
+            color: #fff8f2;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #f5d6c6;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            header h1 {
+                font-size: 36px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 9px;
+            }
+
+            .hero,
+            .travel {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero img,
+            .travel img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .hero-text h2 {
+                font-size: 30px;
+            }
+
+            .list-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header id="top">
+
+        <h1>The Little Journal</h1>
+
+        <p>Discover Beauty in Every Little Moment</p>
+
+        <div class="tagline">
+            ✿ Lifestyle | Travel | Inspiration ✿
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#explore">Explore</a>
+
+        <a href="#ideas">Daily Ideas</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <div class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h2>Welcome to a World of Little Wonders!</h2>
+
+            <p>
+                Every day has a story waiting to be discovered.
+                From beautiful destinations to simple everyday
+                joys, this is a place to find inspiration,
+                happiness and creativity.
+            </p>
+
+            <p>
+                Slow down, explore more and make every moment count.
+            </p>
+
+            <a href="#explore" class="button">
+                Start Exploring →
+            </a>
+
+        </div>
+
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200"
+             alt="Beautiful sunrise over a green landscape">
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about" class="about">
+
+            <div class="section-heading">
+
+                <h2>A Little About Us</h2>
+
+                <p>Where creativity meets everyday life ♡</p>
+
+            </div>
+
+            <p>
+                The Little Journal is a lifestyle and travel blog
+                created for curious minds and creative souls.
+                Here, we celebrate nature, beautiful places,
+                meaningful experiences and the happiness found
+                in little things. Our goal is to inspire everyone
+                to learn, explore and enjoy life.
+            </p>
+
+        </section>
+
+
+        <!-- EXPLORE SECTION -->
+
+        <section id="explore">
+
+            <div class="section-heading">
+
+                <h2>Explore Our World</h2>
+
+                <p>Something beautiful is waiting for you!</p>
+
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                         alt="Beautiful mountains and scenic nature">
+
+                    <div class="card-content">
+
+                        <h3>Travel & Adventure</h3>
+
+                        <p>
+                            Discover breathtaking destinations,
+                            peaceful mountains and unforgettable
+                            travel experiences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
+                         alt="Beautiful lifestyle and fashion inspiration">
+
+                    <div class="card-content">
+
+                        <h3>Lifestyle & Beauty</h3>
+
+                        <p>
+                            Find inspiration in simple routines,
+                            self-care, creativity and everyday
+                            happiness.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800"
+                         alt="Books arranged beautifully on a shelf">
+
+                    <div class="card-content">
+
+                        <h3>Books & Learning</h3>
+
+                        <p>
+                            Explore new ideas, develop your skills
+                            and discover the magic of reading
+                            and learning.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIST SECTION -->
+
+        <section id="ideas" class="list-section">
+
+            <div class="section-heading">
+
+                <h2>Make Every Day Beautiful</h2>
+
+                <p>Small habits can create big changes.</p>
+
+            </div>
+
+            <div class="list-container">
+
+                <!-- UNORDERED LIST -->
+
+                <div class="list-box">
+
+                    <h3>♡ Things We Love</h3>
+
+                    <ul>
+
+                        <li>Beautiful nature and flowers</li>
+
+                        <li>Travelling to new places</li>
+
+                        <li>Listening to music</li>
+
+                        <li>Reading interesting books</li>
+
+                        <li>Photography and creativity</li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- ORDERED LIST -->
+
+                <div class="list-box">
+
+                    <h3>✿ Daily Happiness Guide</h3>
+
+                    <ol>
+
+                        <li>Wake up with a positive mindset.</li>
+
+                        <li>Plan your daily activities.</li>
+
+                        <li>Spend time with nature.</li>
+
+                        <li>Learn something new.</li>
+
+                        <li>End your day with gratitude.</li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRAVEL SECTION -->
+
+        <section class="travel">
+
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000"
+                 alt="Beautiful snow-covered mountain landscape">
+
+            <div>
+
+                <h2>Let Your Next Adventure Begin!</h2>
+
+                <p>
+                    The world is full of beautiful places,
+                    amazing cultures and wonderful experiences.
+                    Never stop exploring and discovering
+                    something new.
+                </p>
+
+                <p>
+                    Get inspired by visiting
+                    <a href="https://www.nationalgeographic.com/travel"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        National Geographic Travel
+                    </a>.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section id="contact" class="contact">
+
+            <h2>Thank You for Visiting! ♡</h2>
+
+            <p>
+                We hope this little journal brought a smile
+                to your face and inspired you to explore more.
+            </p>
+
+            <p>
+                Keep dreaming, keep learning and keep shining!
+            </p>
+
+            <a href="#top" class="button">
+                Back to Top ↑
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 The Little Journal | All Rights Reserved</p>
+
+        <p>Designed with ♡ and creativity.</p>
+
+        <p>
+            <a href="#home">Home</a> |
+            <a href="#about">About</a> |
+            <a href="#contact">Contact</a>
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

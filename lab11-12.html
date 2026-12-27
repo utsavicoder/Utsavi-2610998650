@@ -1,0 +1,1061 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Sunday Edit | Lifestyle & Inspiration</title>
+
+    <meta name="description" content="Discover beautiful stories about lifestyle, travel, fashion and inspiration.">
+    <meta name="keywords" content="lifestyle, travel, fashion, blog, inspiration">
+    <meta name="author" content="The Sunday Edit">
+
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2953/2953363.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- INTERNAL CSS -->
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #fcfaf6;
+            color: #555b53;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        section {
+            padding: 75px 9%;
+        }
+
+        .eyebrow {
+            color: #bc8580;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2.5px;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            background-color: #718574;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .top-bar span {
+            color: #f2c8b7;
+            margin: 0 12px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+        }
+
+        .brand {
+            text-align: center;
+        }
+
+        .brand h1 {
+            font-size: 43px;
+            color: #586e59;
+        }
+
+        .brand h1 i {
+            color: #c58d86;
+        }
+
+        .brand p {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #a18d83;
+        }
+
+        .header-side {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #9a9588;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 38px;
+            padding: 16px;
+            border-top: 1px solid #eae5dc;
+            border-bottom: 1px solid #eae5dc;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #647363;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover {
+            color: #c58d86;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            position: relative;
+            height: 570px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 50%;
+            left: 9%;
+            transform: translateY(-50%);
+            width: 440px;
+            background-color: rgba(252,250,246,0.94);
+            padding: 45px;
+        }
+
+        .hero-overlay h2 {
+            font-size: 48px;
+            line-height: 1.15;
+            color: #536c56;
+            margin: 18px 0;
+        }
+
+        .hero-overlay p {
+            font-size: 14px;
+            margin-bottom: 25px;
+            color: #74756c;
+        }
+
+        .light-button {
+            display: inline-block;
+            background-color: #748a74;
+            color: white;
+            text-decoration: none;
+            padding: 13px 22px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .light-button:hover {
+            background-color: #536c56;
+        }
+
+        /* INTRODUCTION */
+
+        .introduction {
+            text-align: center;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .introduction h2 {
+            font-size: 39px;
+            margin: 12px 0;
+        }
+
+        .introduction p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #bd8580;
+            font-size: 18px;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            background-color: #f2efe8;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            font-size: 37px;
+            color: #566d57;
+            margin-top: 8px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-item {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            text-decoration: none;
+            background-color: #e8e0d7;
+        }
+
+        .category-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .category-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 35px 20px 20px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,0.65));
+        }
+
+        .category-caption h3 {
+            color: white;
+            font-size: 26px;
+        }
+
+        /* FEATURED STORY */
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .featured-image {
+            position: relative;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+        }
+
+        .image-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #fcfaf6;
+            padding: 8px 13px;
+            font-size: 9px;
+            color: #657660;
+        }
+
+        .featured-text h2 {
+            font-size: 45px;
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .featured-text p {
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .text-link {
+            color: #b77c79;
+            text-decoration: none;
+            border-bottom: 1px solid #c58d86;
+            padding-bottom: 7px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* LATEST STORIES */
+
+        .latest {
+            background-color: #f5f0e9;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .story-card {
+            background-color: #fcfaf6;
+            transition: 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+        }
+
+        .story-image {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .story-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .story-image span {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: #fcfaf6;
+            color: #657660;
+            padding: 7px 12px;
+            font-size: 9px;
+        }
+
+        .story-content {
+            padding: 23px;
+        }
+
+        .story-date {
+            color: #b38c82;
+            font-size: 9px;
+        }
+
+        .story-content h3 {
+            color: #596e59;
+            font-size: 23px;
+            line-height: 1.3;
+            margin: 12px 0;
+        }
+
+        .story-content p {
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .story-content a {
+            color: #bd817e;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* QUOTE SECTION */
+
+        .quote-section {
+            text-align: center;
+            background-color: #788d79;
+            color: white;
+        }
+
+        .quote-section h2 {
+            color: white;
+            font-size: 39px;
+            font-style: italic;
+            margin: 22px auto;
+            max-width: 750px;
+        }
+
+        .quote-section span {
+            color: #f1d1c4;
+            letter-spacing: 3px;
+            font-size: 10px;
+        }
+
+        /* NEWSLETTER */
+
+        .newsletter {
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            align-items: center;
+            gap: 45px;
+            background-color: #f5e9e3;
+        }
+
+        .newsletter h2 {
+            color: #596e59;
+            font-size: 38px;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .newsletter p {
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .newsletter-form {
+            display: flex;
+            border-bottom: 1px solid #bca99e;
+            padding-bottom: 8px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: none;
+            outline: none;
+            background: transparent;
+        }
+
+        .newsletter-form button {
+            background-color: #718774;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        /* CONTACT FORM */
+
+        .contact-section {
+            background-color: #fcfaf6;
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: auto;
+            padding: 35px;
+            background-color: #f5f0e9;
+            border: 1px solid #eae3d9;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-field {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 18px;
+        }
+
+        .contact-form label {
+            display: block;
+            color: #5e705e;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e1d8ce;
+            background-color: #fcfaf6;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: #879b83;
+        }
+
+        .submit-button {
+            background-color: #718774;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background-color: #536c56;
+        }
+
+        /* SPECIFICITY DEMONSTRATION */
+
+        .specificity-section {
+            background-color: #f2efe8;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .specificity-section h2 {
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .specificity-section p {
+            margin: 8px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background-color: #586f5c;
+            color: white;
+            text-align: center;
+            padding: 45px 20px 20px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+        }
+
+        .footer-brand i {
+            color: #f1c8b9;
+        }
+
+        .footer-links {
+            margin: 25px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .footer-links a:hover {
+            color: #f1c8b9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.25);
+            padding-top: 18px;
+            font-size: 9px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured {
+                grid-template-columns: 1fr;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .newsletter {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 45px 6%;
+            }
+
+            .header-side {
+                display: none;
+            }
+
+            .brand h1 {
+                font-size: 34px;
+            }
+
+            .navigation {
+                gap: 15px;
+            }
+
+            .hero {
+                height: 520px;
+            }
+
+            .hero-overlay {
+                left: 5%;
+                width: 90%;
+                padding: 25px;
+            }
+
+            .hero-overlay h2 {
+                font-size: 35px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-item {
+                height: 210px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .quote-section h2 {
+                font-size: 29px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="top-bar">
+        A JOURNAL FOR THE BEAUTIFUL THINGS IN LIFE
+        <span>✦</span>
+        NEW STORIES EVERY WEEK
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-side">EST. 2026</div>
+
+        <div class="brand">
+            <h1>The Sunday <i>Edit.</i></h1>
+            <p>LIVE BEAUTIFULLY. THINK DEEPLY. EXPLORE MORE.</p>
+        </div>
+
+        <div class="header-side">A LITTLE INSPIRATION</div>
+
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <a href="#home">HOME</a>
+        <a href="#about">OUR STORY</a>
+        <a href="#stories">STORIES</a>
+        <a href="#categories">CATEGORIES</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1400"
+                 alt="Beautiful flowers">
+
+            <div class="hero-overlay">
+
+                <span class="eyebrow">THE ART OF SLOW LIVING</span>
+
+                <h2>Find beauty in the little things.</h2>
+
+                <p>
+                    A collection of stories, inspiration and ideas
+                    to make ordinary days feel extraordinary.
+                </p>
+
+                <a href="#stories" class="light-button">
+                    EXPLORE THE JOURNAL →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="introduction" id="about">
+
+            <span class="eyebrow">A NOTE FROM THE EDITOR</span>
+
+            <h2>Life is made of little moments.</h2>
+
+            <p>
+                Welcome to The Sunday Edit — your little corner of
+                inspiration. From beautiful destinations to thoughtful
+                living, we celebrate ideas that make life meaningful.
+            </p>
+
+            <div class="signature">With love, The Sunday Edit ♡</div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories" id="categories">
+
+            <div class="section-heading">
+                <span class="eyebrow">FIND YOUR INSPIRATION</span>
+                <h2>Explore the Journal</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="#stories" class="category-item">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" alt="Lifestyle">
+                    <div class="category-caption">
+                        <h3>Lifestyle</h3>
+                    </div>
+                </a>
+
+                <a href="#stories" class="category-item">
+                    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600" alt="Travel">
+                    <div class="category-caption">
+                        <h3>Travel</h3>
+                    </div>
+                </a>
+
+                <a href="#stories" class="category-item">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
+                    <div class="category-caption">
+                        <h3>Fashion</h3>
+                    </div>
+                </a>
+
+                <a href="#stories" class="category-item">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600" alt="Education">
+                    <div class="category-caption">
+                        <h3>Learning</h3>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURED STORY -->
+        <section class="featured">
+
+            <div class="featured-image">
+
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1100"
+                     alt="Beautiful sunrise">
+
+                <span class="image-label">THE COVER STORY</span>
+
+            </div>
+
+            <div class="featured-text">
+
+                <span class="eyebrow">EDITOR'S CHOICE / LIFESTYLE</span>
+
+                <h2>Romanticising the ordinary.</h2>
+
+                <p>
+                    What if the secret to a beautiful life was not
+                    about having more, but noticing more? Discover
+                    the magic hidden in your everyday routine.
+                </p>
+
+                <a href="#contact" class="text-link">
+                    DISCOVER THE STORY →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- LATEST STORIES -->
+        <section class="latest" id="stories">
+
+            <div class="section-heading">
+                <span class="eyebrow">FRESHLY PICKED FOR YOU</span>
+                <h2>Stories to fall in love with.</h2>
+                <p>A few lovely reads for your next slow morning.</p>
+            </div>
+
+            <div class="story-grid">
+
+                <article class="story-card">
+
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
+                             alt="Travel destination">
+                        <span>TRAVEL</span>
+                    </div>
+
+                    <div class="story-content">
+                        <p class="story-date">JUNE 12, 2026 • 4 MIN READ</p>
+                        <h3>Somewhere, beyond the ordinary.</h3>
+                        <p>
+                            Beautiful places remind us how big and
+                            wonderful the world is.
+                        </p>
+                        <a href="#contact">READ THE STORY →</a>
+                    </div>
+
+                </article>
+
+                <article class="story-card">
+
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800"
+                             alt="Fashion and style">
+                        <span>STYLE</span>
+                    </div>
+
+                    <div class="story-content">
+                        <p class="story-date">JUNE 10, 2026 • 3 MIN READ</p>
+                        <h3>Less, but beautifully chosen.</h3>
+                        <p>
+                            A thoughtful approach to personal style
+                            that makes everyday dressing special.
+                        </p>
+                        <a href="#contact">READ THE STORY →</a>
+                    </div>
+
+                </article>
+
+                <article class="story-card">
+
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=800"
+                             alt="Green plants">
+                        <span>WELLNESS</span>
+                    </div>
+
+                    <div class="story-content">
+                        <p class="story-date">JUNE 08, 2026 • 6 MIN READ</p>
+                        <h3>The beauty of a slower life.</h3>
+                        <p>
+                            Small rituals, quiet mornings and the
+                            joy of making time for yourself.
+                        </p>
+                        <a href="#contact">READ THE STORY →</a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- QUOTE -->
+        <section class="quote-section">
+
+            <span>✦ A THOUGHT TO KEEP ✦</span>
+
+            <h2>
+                "Collect moments, not things.
+                Find magic in the everyday."
+            </h2>
+
+            <p>THE SUNDAY EDIT</p>
+
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter">
+
+            <div>
+                <span class="eyebrow">A LETTER FROM US TO YOU</span>
+
+                <h2>A little beauty in your inbox.</h2>
+
+                <p>
+                    Get thoughtful stories, fresh inspiration and
+                    our favourite discoveries delivered to you.
+                </p>
+
+                <form class="newsletter-form">
+
+                    <input type="email"
+                           placeholder="Your email address" required>
+
+                    <button type="submit">JOIN US →</button>
+
+                </form>
+
+            </div>
+
+            <div>
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800"
+                     alt="Soft pink flowers">
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact-section" id="contact">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+
+                <h2>Let's have a conversation.</h2>
+
+                <p>Have a thought, a question or a story to share?</p>
+
+            </div>
+
+            <form class="contact-form">
+
+                <div class="form-row">
+
+                    <div class="form-field">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter your phone number">
+                </div>
+
+                <div class="form-field">
+                    <label for="topic">Message Topic</label>
+
+                    <select id="topic">
+                        <option>Select a topic</option>
+                        <option>General Enquiry</option>
+                        <option>Collaboration</option>
+                        <option>Feedback</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" rows="5"
+                              placeholder="Write something lovely..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    SEND YOUR MESSAGE →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- CSS SPECIFICITY -->
+        <section class="specificity-section">
+
+            <span class="eyebrow">A LITTLE CSS EXPERIMENT</span>
+
+            <h2>Understanding CSS Specificity</h2>
+
+            <p>This paragraph uses an element selector.</p>
+
+            <p class="demo-class">
+                This paragraph uses a class selector.
+            </p>
+
+            <p id="demo-id" class="demo-class"
+               style="color: #c77e83; font-weight: bold;">
+
+                This paragraph combines element, class, ID
+                and inline CSS.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+            The Sunday <i>Edit.</i>
+        </div>
+
+        <p>For the love of beautiful little things.</p>
+
+        <div class="footer-links">
+            <a href="#home">HOME</a>
+            <a href="#stories">JOURNAL</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+
+        <div class="footer-bottom">
+            <p style="color: white;">
+                © 2026 THE SUNDAY EDIT. MADE WITH LOVE.
+            </p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wanderly | Explore Beautiful Places</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #ed6b91;
+            --deep-pink: #d94d79;
+            --light-pink: #fff0f4;
+            --soft-pink: #ffe2eb;
+            --cream: #fffdfb;
+            --text: #59434d;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+        }
+
+        .logo {
+            color: var(--deep-pink);
+            font-size: 28px;
+            font-weight: 800;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            color: var(--pink);
+        }
+
+        .nav-button {
+            background: var(--pink);
+            color: white;
+            border-radius: 30px;
+            padding: 10px 22px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-button:hover {
+            background: var(--deep-pink);
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: var(--light-pink);
+            padding: 65px 0;
+        }
+
+        .hero-label {
+            background: white;
+            color: var(--deep-pink);
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5.5vw, 66px);
+            line-height: 1.15;
+            color: #704653;
+        }
+
+        .hero h1 span {
+            color: var(--pink);
+        }
+
+        .hero p {
+            color: #806b73;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(217, 77, 121, 0.13);
+        }
+
+        .pink-btn {
+            display: inline-block;
+            background: var(--pink);
+            color: white;
+            text-decoration: none;
+            padding: 13px 27px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .pink-btn:hover {
+            background: var(--deep-pink);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* INTRO */
+
+        .intro-strip {
+            background: white;
+            padding: 23px 0;
+        }
+
+        .intro-item {
+            color: var(--deep-pink);
+            font-weight: 700;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-label {
+            color: var(--pink);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            color: #704653;
+            font-size: clamp(32px, 4vw, 43px);
+        }
+
+        .section-description {
+            color: #927d84;
+        }
+
+        /* DESTINATION CARDS */
+
+        .destination-card {
+            position: relative;
+            height: 330px;
+            overflow: hidden;
+            border-radius: 22px;
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .destination-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(50, 20, 35, 0.48));
+        }
+
+        .destination-info {
+            position: absolute;
+            bottom: 20px;
+            left: 22px;
+            z-index: 2;
+            color: white;
+        }
+
+        .destination-info h3 {
+            font-size: 27px;
+            margin-bottom: 4px;
+        }
+
+        .destination-info p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        /* EXPERIENCES */
+
+        .experience-section {
+            background: var(--light-pink);
+            padding: 70px 0;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            height: 100%;
+            border: 1px solid #f9dce5;
+            transition: 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(217, 77, 121, 0.12);
+        }
+
+        .experience-icon {
+            background: var(--soft-pink);
+            height: 60px;
+            width: 60px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .experience-card h4 {
+            color: #704653;
+            font-weight: 700;
+        }
+
+        .experience-card p {
+            color: #927d84;
+            line-height: 1.7;
+        }
+
+        /* ABOUT */
+
+        .about-img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .about-text {
+            line-height: 1.9;
+            color: #927d84;
+        }
+
+        /* PINK BANNER */
+
+        .pink-banner {
+            background: var(--soft-pink);
+            padding: 50px;
+            border-radius: 28px;
+        }
+
+        .pink-banner h2 {
+            color: #704653;
+            font-size: clamp(30px, 4vw, 43px);
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #fff0f4;
+            padding: 45px 0 20px;
+        }
+
+        footer .logo {
+            font-size: 27px;
+        }
+
+        footer p, footer a {
+            color: #927d84;
+        }
+
+        footer a {
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--deep-pink);
+        }
+
+        .footer-line {
+            border-color: #efcbd6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 767px) {
+            .hero {
+                padding: 45px 0;
+            }
+
+            .hero-img {
+                height: 280px;
+            }
+
+            .destination-card {
+                height: 270px;
+            }
+
+            .pink-banner {
+                padding: 28px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand py-3 shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand logo" href="#">
+                ♡ Wanderly
+            </a>
+
+            <div class="navbar-nav ms-auto flex-row gap-2 gap-md-4 align-items-center">
+                <a class="nav-link" href="#home">Home</a>
+                <a class="nav-link" href="#destinations">Places</a>
+                <a class="nav-link" href="#experiences">Explore</a>
+                <a class="nav-button d-none d-sm-inline-block" href="#contact">
+                    Let's Go!
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-12 col-lg-6">
+
+                    <span class="hero-label">
+                        ✨ DISCOVER THE BEAUTY OF TRAVEL
+                    </span>
+
+                    <h1 class="mt-4">
+                        Find Your Next
+                        <span>Happy Place!</span>
+                    </h1>
+
+                    <p class="my-4">
+                        Discover breathtaking destinations, peaceful beaches
+                        and beautiful cities. Explore the world, experience
+                        new adventures and create memories that last forever.
+                    </p>
+
+                    <a href="#destinations" class="pink-btn">
+                        Explore Destinations →
+                    </a>
+
+                </div>
+
+                <div class="col-12 col-lg-6">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200"
+                    class="hero-img"
+                    alt="Beautiful tropical beach">
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INTRO STRIP -->
+
+    <section class="intro-strip">
+        <div class="container">
+
+            <div class="row text-center g-3">
+
+                <div class="col-6 col-md-3">
+                    <div class="intro-item">🌸 Beautiful Places</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="intro-item">🌍 New Adventures</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="intro-item">📸 Happy Memories</div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="intro-item">✈ Endless Journeys</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- DESTINATIONS -->
+
+    <section class="container py-5 my-4" id="destinations">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">EXPLORE THE WORLD</span>
+
+            <h2 class="section-title mt-2">
+                Places You'll Fall In Love With
+            </h2>
+
+            <p class="section-description">
+                A little inspiration for your next beautiful journey.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900"
+                    alt="Maldives">
+
+                    <div class="destination-info">
+                        <p>🏝 ISLAND ESCAPE</p>
+                        <h3>Maldives</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900"
+                    alt="Santorini">
+
+                    <div class="destination-info">
+                        <p>☀ COASTAL BEAUTY</p>
+                        <h3>Santorini</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900"
+                    alt="Japan">
+
+                    <div class="destination-info">
+                        <p>🌸 CULTURAL ESCAPE</p>
+                        <h3>Japan</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900"
+                    alt="Mountains">
+
+                    <div class="destination-info">
+                        <p>🏔 MOUNTAIN MAGIC</p>
+                        <h3>Swiss Alps</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900"
+                    alt="Italy">
+
+                    <div class="destination-info">
+                        <p>🍋 SCENIC GETAWAY</p>
+                        <h3>Italy</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="destination-card">
+
+                    <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900"
+                    alt="New York">
+
+                    <div class="destination-info">
+                        <p>🌆 CITY LIGHTS</p>
+                        <h3>New York</h3>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCES -->
+
+    <section class="experience-section" id="experiences">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <span class="section-label">MAKE EVERY MOMENT SPECIAL</span>
+
+                <h2 class="section-title mt-2">
+                    Choose Your Kind of Adventure
+                </h2>
+
+                <p class="section-description">
+                    Every journey has something beautiful to offer.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="experience-card">
+
+                        <div class="experience-icon">🏖️</div>
+
+                        <h4>Beach Escapes</h4>
+
+                        <p>
+                            Enjoy sunshine, clear waters
+                            and relaxing moments by the sea.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="experience-card">
+
+                        <div class="experience-icon">🏔️</div>
+
+                        <h4>Mountain Trips</h4>
+
+                        <p>
+                            Discover beautiful landscapes
+                            and peaceful mountain views.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="experience-card">
+
+                        <div class="experience-icon">📷</div>
+
+                        <h4>Photography</h4>
+
+                        <p>
+                            Capture special moments
+                            and beautiful places around you.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="experience-card">
+
+                        <div class="experience-icon">🎒</div>
+
+                        <h4>Adventure</h4>
+
+                        <p>
+                            Try new activities, explore
+                            hidden places and have fun.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="container py-5 my-4">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-12 col-lg-6">
+
+                <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000"
+                class="about-img"
+                alt="Beautiful mountain lake">
+
+            </div>
+
+            <div class="col-12 col-lg-6">
+
+                <span class="section-label">A LITTLE ABOUT US</span>
+
+                <h2 class="section-title mt-2">
+                    Travel More, Worry Less!
+                </h2>
+
+                <p class="about-text mt-3">
+                    At Wanderly, we believe that the best memories
+                    are created while exploring new places.
+                    Every destination has a story, every journey
+                    brings a new experience and every adventure
+                    makes life more beautiful.
+                </p>
+
+                <p class="about-text">
+                    So pack your bags, follow your dreams
+                    and let the world surprise you!
+                </p>
+
+                <a href="#contact" class="pink-btn mt-2">
+                    Discover More →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PINK BANNER -->
+
+    <section class="container py-4 my-4" id="contact">
+
+        <div class="pink-banner">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-12 col-lg-7">
+
+                    <span class="section-label">
+                        YOUR NEXT ADVENTURE STARTS HERE
+                    </span>
+
+                    <h2 class="mt-3">
+                        Collect Memories, Not Things!
+                    </h2>
+
+                    <p class="section-description my-4">
+                        See new places, meet new people and
+                        make every journey unforgettable.
+                        The world is waiting for you!
+                    </p>
+
+                    <a href="#home" class="pink-btn">
+                        Start Exploring ♡
+                    </a>
+
+                </div>
+
+                <div class="col-12 col-lg-5">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900"
+                    class="banner-img"
+                    alt="Beautiful mountain landscape">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-12 col-md-6 col-lg-5">
+
+                    <h2 class="logo">♡ Wanderly</h2>
+
+                    <p class="mt-3">
+                        Discover beautiful places, explore
+                        the world and create memories that last forever.
+                    </p>
+
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-3">
+
+                    <h5 class="fw-bold">Quick Links</h5>
+
+                    <p class="mt-3"><a href="#home">Home</a></p>
+                    <p><a href="#destinations">Destinations</a></p>
+                    <p><a href="#experiences">Experiences</a></p>
+
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-4">
+
+                    <h5 class="fw-bold">Explore</h5>
+
+                    <p class="mt-3"><a href="#destinations">Beautiful Places</a></p>
+                    <p><a href="#experiences">Travel Adventures</a></p>
+                    <p><a href="#contact">Travel Inspiration</a></p>
+
+                </div>
+
+            </div>
+
+            <hr class="footer-line mt-4">
+
+            <div class="text-center pt-2">
+
+                <p class="mb-0">
+                    © 2026 Wanderly | Designed with Bootstrap 5.3.8
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

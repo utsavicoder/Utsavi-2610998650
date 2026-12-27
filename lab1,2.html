@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Server Architecture and HTTP</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f8ff;
+            color: #34445f;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #e5f1ff;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            color: #315e9e;
+            font-size: 32px;
+        }
+
+        header p {
+            color: #60738e;
+        }
+
+        nav {
+            background-color: #ffffff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #315e9e;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #75a9d8;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+        }
+
+        section {
+            background-color: white;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #dce8f5;
+        }
+
+        h2 {
+            color: #477db5;
+            border-bottom: 2px solid #dcecff;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #398b83;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #f0f7ff;
+            padding: 18px;
+            border-radius: 10px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .card img {
+            width: 65px;
+            height: 65px;
+        }
+
+        .diagram {
+            background-color: #edf7ff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .diagram img {
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+        }
+
+        th {
+            background-color: #dcecff;
+            color: #315e9e;
+        }
+
+        th, td {
+            border: 1px solid #dce8f5;
+            padding: 12px;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f5faff;
+        }
+
+        .request {
+            background-color: #eff5ff;
+            padding: 18px;
+            border-left: 5px solid #78a9e8;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .response {
+            background-color: #effbf7;
+            padding: 18px;
+            border-left: 5px solid #75cbb9;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background-color: #eaf8f3;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: #e5f1ff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #526782;
+        }
+
+        @media (max-width: 700px) {
+            .cards {
+                flex-direction: column;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Client–Server Architecture & HTTP</h1>
+        <p>A Beginner-Friendly Guide to Web Technology</p>
+        <p>Learn how websites communicate with servers.</p>
+    </header>
+
+    <nav>
+        <a href="#architecture">Architecture</a>
+        <a href="#devtools">Browser DevTools</a>
+        <a href="#http">HTTP Basics</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- SECTION 1 -->
+        <section id="architecture">
+
+            <h2>1. Client–Server Architecture</h2>
+
+            <p>
+                Client–server architecture is a model in which two
+                systems communicate with each other. The client
+                sends a request and the server processes that
+                request and sends back a response.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3474/3474360.png" alt="Computer">
+                    <h3>Client</h3>
+                    <p>
+                        A client is a device or application that
+                        requests information from a server.
+                        Example: Google Chrome or a mobile app.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2165/2165004.png" alt="Server">
+                    <h3>Server</h3>
+                    <p>
+                        A server receives requests, processes
+                        information and sends responses back
+                        to the client.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Robot">
+                    <h3>AI Applications</h3>
+                    <p>
+                        AI applications use servers to process
+                        user prompts and return answers.
+                    </p>
+                </div>
+
+            </div>
+
+            <h3>How Client and Server Communicate</h3>
+
+            <div class="diagram">
+                <img
+                    src="https://placehold.co/650x180/eaf3ff/315e9e?text=CLIENT+%E2%86%92+REQUEST+%E2%86%92+SERVER"
+                    alt="Client sends request to server"
+                >
+                <p>
+                    The client sends a request to the server.
+                    The server processes it and sends a response.
+                </p>
+            </div>
+
+            <h3>Three-Tier Architecture</h3>
+
+            <p>Three-tier architecture contains three main layers:</p>
+
+            <ol>
+                <li><b>Presentation Layer:</b> The user interface, such as a browser.</li>
+                <li><b>Application Layer:</b> Processes requests and application logic.</li>
+                <li><b>Database Layer:</b> Stores and manages information.</li>
+            </ol>
+
+            <h3>Common Client–Server Models</h3>
+
+            <table>
+                <tr>
+                    <th>Model</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+
+                <tr>
+                    <td>1-Tier</td>
+                    <td>All components work on one computer.</td>
+                    <td>Notepad</td>
+                </tr>
+
+                <tr>
+                    <td>2-Tier</td>
+                    <td>Client communicates directly with database.</td>
+                    <td>Attendance application</td>
+                </tr>
+
+                <tr>
+                    <td>3-Tier</td>
+                    <td>Client communicates through an application server.</td>
+                    <td>College portal</td>
+                </tr>
+            </table>
+
+            <h3>Steps When Opening a Website</h3>
+
+            <ol>
+                <li>DNS finds the IP address of the website.</li>
+                <li>A connection is established with the server.</li>
+                <li>HTTPS helps create a secure connection.</li>
+                <li>The browser sends an HTTP request.</li>
+                <li>The server sends an HTTP response.</li>
+            </ol>
+
+        </section>
+
+
+        <!-- SECTION 2 -->
+        <section id="devtools">
+
+            <h2>2. Observing HTTP Using Browser DevTools</h2>
+
+            <p>
+                Browser Developer Tools help us understand
+                how a website works. We can inspect requests,
+                responses, images, files and network activity.
+            </p>
+
+            <div class="diagram">
+                <h3>Browser Network Panel</h3>
+
+                <img
+                    src="https://placehold.co/650x200/f0f7ff/477db5?text=NAME++++STATUS++++TYPE++++TIME"
+                    alt="Browser Network Panel"
+                >
+
+                <p>
+                    The Network tab displays the resources
+                    requested by the browser.
+                </p>
+            </div>
+
+            <h3>Steps to Open Developer Tools</h3>
+
+            <ol>
+                <li>Open Google Chrome or Microsoft Edge.</li>
+                <li>Visit any website.</li>
+                <li>Press F12 on your keyboard.</li>
+                <li>Click on the Network tab.</li>
+                <li>Refresh the website.</li>
+                <li>Observe the requests and responses.</li>
+            </ol>
+
+            <h3>HTTP Request Example</h3>
+
+            <p>
+                An HTTP request is sent by the browser
+                to ask the server for information.
+            </p>
+
+            <div class="request">
+                <pre>GET /index.html HTTP/1.1
+Host: example.com
+User-Agent: Chrome
+Accept: text/html</pre>
+            </div>
+
+            <h3>HTTP Response Example</h3>
+
+            <p>
+                An HTTP response is sent by the server
+                after processing the request.
+            </p>
+
+            <div class="response">
+                <pre>HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1256
+
+Webpage content</pre>
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 3 -->
+        <section id="http">
+
+            <h2>3. HTTP Basics</h2>
+
+            <p>
+                HTTP stands for Hypertext Transfer Protocol.
+                It is used for communication between a client
+                and a server over the web.
+            </p>
+
+            <h3>Common HTTP Methods</h3>
+
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Purpose</th>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>Requests information from a server.</td>
+                </tr>
+
+                <tr>
+                    <td>POST</td>
+                    <td>Sends data to a server.</td>
+                </tr>
+
+                <tr>
+                    <td>PUT</td>
+                    <td>Creates or replaces a resource.</td>
+                </tr>
+
+                <tr>
+                    <td>DELETE</td>
+                    <td>Requests deletion of a resource.</td>
+                </tr>
+            </table>
+
+            <h3>Important HTTP Headers</h3>
+
+            <table>
+                <tr>
+                    <th>Header</th>
+                    <th>Purpose</th>
+                </tr>
+
+                <tr>
+                    <td>Host</td>
+                    <td>Identifies the website or server.</td>
+                </tr>
+
+                <tr>
+                    <td>User-Agent</td>
+                    <td>Provides information about the browser.</td>
+                </tr>
+
+                <tr>
+                    <td>Content-Type</td>
+                    <td>Describes the type of data being sent.</td>
+                </tr>
+
+                <tr>
+                    <td>Content-Length</td>
+                    <td>Specifies the size of the message body.</td>
+                </tr>
+            </table>
+
+            <h3>Common HTTP Status Codes</h3>
+
+            <table>
+                <tr>
+                    <th>Status Code</th>
+                    <th>Meaning</th>
+                    <th>Description</th>
+                </tr>
+
+                <tr>
+                    <td>200 OK</td>
+                    <td>Success</td>
+                    <td>The request was successful.</td>
+                </tr>
+
+                <tr>
+                    <td>301 / 302</td>
+                    <td>Redirect</td>
+                    <td>The resource has another URL.</td>
+                </tr>
+
+                <tr>
+                    <td>304</td>
+                    <td>Not Modified</td>
+                    <td>The cached copy can be used.</td>
+                </tr>
+
+                <tr>
+                    <td>403</td>
+                    <td>Forbidden</td>
+                    <td>The server refuses access.</td>
+                </tr>
+
+                <tr>
+                    <td>404</td>
+                    <td>Not Found</td>
+                    <td>The requested page was not found.</td>
+                </tr>
+
+                <tr>
+                    <td>500</td>
+                    <td>Internal Server Error</td>
+                    <td>The server faced an unexpected problem.</td>
+                </tr>
+            </table>
+
+            <div class="highlight">
+                <h3>Remember!</h3>
+                <p>
+                    A client sends an HTTP request, and the
+                    server sends back an HTTP response.
+                    This is the basic working principle
+                    of client–server communication.
+                </p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Client–Server Architecture & HTTP | Practical Learning Notes</p>
+    </footer>
+
+</body>
+</html>
